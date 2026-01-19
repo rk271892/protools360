@@ -120,6 +120,11 @@ const HomePage = () => {
 
   return (
     <>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7842889920130165"
+     crossorigin="anonymous"></script>
+
+      
       <Helmet>
         <title>ProTools360 - Professional Web Utilities Suite</title>
         <meta name="description" content="A curated suite of lightweight web tools — secure file sharing, video downloads, photo editor, PDF editor, calculator and more — all in one easy place." />
