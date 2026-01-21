@@ -5,6 +5,7 @@ import os
 import tempfile
 import logging
 from pathlib import Path
+import re
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -21,9 +22,22 @@ CORS(app, resources={
     }
 })
 
-# Ensure temp directory exists
-TEMP_DIR = Path(tempfile.gettempdir()) / "protools360_downloads"
-TEMP_DIR.mkdir(exist_ok=True)
+# Create a unique temporary directory for downloads
+TEMP_DIR = Path(tempfile.mkdtemp(prefix="protools360_"))
+logger.info(f"Created temporary download directory: {TEMP_DIR}")
+
+def sanitize_filename(filename):
+    """Sanitize filename to prevent directory traversal"""
+    # Remove any path separators and special characters
+    filename = os.path.basename(filename)
+    # Replace problematic characters
+    filename = re.sub(r'[<>:"/\\|?*]', '_', filename)
+    # Remove leading/trailing dots and spaces
+    filename = filename.strip('. ')
+    # Ensure filename is not empty
+    if not filename:
+        filename = "download"
+    return filename
 
 def format_duration(seconds):
     """Convert seconds to HH:MM:SS or MM:SS format"""
@@ -174,8 +188,8 @@ def download_video():
                 logger.error(f"Downloaded file not found: {temp_file}")
                 return jsonify({'error': 'Download failed - file not created'}), 500
             
-            # Get clean filename
-            clean_filename = os.path.basename(temp_file)
+            # Get clean filename with sanitization
+            clean_filename = sanitize_filename(os.path.basename(temp_file))
             
             logger.info(f"Successfully downloaded: {clean_filename}")
             
@@ -194,7 +208,7 @@ def download_video():
                     if temp_file and os.path.exists(temp_file):
                         os.remove(temp_file)
                         logger.info(f"Cleaned up temporary file: {temp_file}")
-                except Exception as e:
+                except (OSError, FileNotFoundError) as e:
                     logger.error(f"Error cleaning up file: {str(e)}")
             
             return response
@@ -205,8 +219,8 @@ def download_video():
         if temp_file and os.path.exists(temp_file):
             try:
                 os.remove(temp_file)
-            except:
-                pass
+            except (OSError, FileNotFoundError) as e:
+                logger.error(f"Error removing temp file on error: {str(e)}")
         return jsonify({'error': f'Download failed: {str(e)}'}), 500
 
 @app.route('/health', methods=['GET'])
