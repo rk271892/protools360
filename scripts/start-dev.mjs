@@ -1,6 +1,7 @@
 import { spawn } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,14 +14,14 @@ console.log('📹 Starting Video Downloader Backend (Python Flask)...');
 console.log('   Path:', pythonBackendPath);
 
 // Check if backend directory exists
-if (!require('fs').existsSync(pythonBackendPath)) {
+if (!fs.existsSync(pythonBackendPath)) {
   console.error('❌ Backend directory not found:', pythonBackendPath);
   console.log('💡 Make sure the backend folder exists in the project root');
   process.exit(1);
 }
 
 // Check if engine.py exists
-if (!require('fs').existsSync(path.join(pythonBackendPath, 'engine.py'))) {
+if (!fs.existsSync(path.join(pythonBackendPath, 'engine.py'))) {
   console.error('❌ engine.py not found in backend directory');
   console.log('💡 Make sure engine.py exists in the backend folder');
   process.exit(1);

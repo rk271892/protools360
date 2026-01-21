@@ -68,6 +68,8 @@ def get_video_info():
             'quiet': True,
             'no_warnings': True,
             'extract_flat': False,
+            'extractor_args': {'youtube': {'skip': ['dash', 'hls']}},
+            'no_check_certificate': True,
         }
         
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -143,6 +145,8 @@ def download_video():
             'quiet': False,
             'no_warnings': False,
             'merge_output_format': 'mp4' if quality != 'MP3' else None,
+            'extractor_args': {'youtube': {'skip': ['dash', 'hls']}},
+            'no_check_certificate': True,
         }
         
         # For MP3, add post-processor
