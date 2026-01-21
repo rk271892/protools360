@@ -14,6 +14,9 @@ import {
   AlertCircle
 } from 'lucide-react';
 
+// Backend API URL - uses environment variable or defaults to localhost
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+
 const App = () => {
   const [url, setUrl] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -36,7 +39,7 @@ const App = () => {
     setVideoData(null);
 
     try {
-      const res = await fetch('http://localhost:5000/info', {
+      const res = await fetch(`${API_BASE_URL}/info`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url })
@@ -81,7 +84,7 @@ const App = () => {
 
     (async () => {
       try {
-        const res = await fetch('http://localhost:5000/download', {
+        const res = await fetch(`${API_BASE_URL}/download`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url, format: selectedQuality })

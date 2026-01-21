@@ -91,6 +91,32 @@ The video downloader supports hundreds of platforms including:
 - Vimeo
 - And many more...
 
+## Production Deployment
+
+### Deploy Backend to Railway
+
+The backend is ready for Railway deployment with included configuration files.
+
+**Quick Steps:**
+1. Create a Railway account at https://railway.app
+2. Connect your GitHub repository
+3. Set root directory to `backend`
+4. Configure environment variables in Railway dashboard
+5. Deploy!
+
+**See [backend/RAILWAY_DEPLOYMENT.md](backend/RAILWAY_DEPLOYMENT.md) for detailed instructions.**
+
+### Deploy Frontend to Vercel
+
+The frontend is already configured for Vercel deployment.
+
+**Configure Backend URL:**
+1. In Vercel dashboard, go to your project settings
+2. Add environment variable:
+   - Name: `VITE_BACKEND_URL`
+   - Value: `https://your-app.railway.app` (your Railway backend URL)
+3. Redeploy frontend
+
 ### Troubleshooting
 
 **Backend won't start:**

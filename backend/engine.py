@@ -13,10 +13,14 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
+# Get allowed origins from environment variable or use defaults
+allowed_origins = os.environ.get('ALLOWED_ORIGINS', 
+    'http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173').split(',')
+
 # Configure CORS to allow requests from the React frontend
 CORS(app, resources={
     r"/*": {
-        "origins": ["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173"],
+        "origins": allowed_origins,
         "methods": ["GET", "POST", "OPTIONS"],
         "allow_headers": ["Content-Type"]
     }
@@ -229,9 +233,11 @@ def health_check():
     return jsonify({'status': 'ok', 'message': 'Video Downloader Backend is running'}), 200
 
 if __name__ == '__main__':
-    logger.info("Starting Video Downloader Backend on http://localhost:5000")
+    # Get port from environment variable (Railway sets PORT)
+    port = int(os.environ.get('PORT', 5000))
+    logger.info(f"Starting Video Downloader Backend on http://0.0.0.0:{port}")
     logger.info(f"Temporary download directory: {TEMP_DIR}")
     
     # Get debug mode from environment variable (default: True for development)
     debug_mode = os.environ.get('FLASK_DEBUG', 'True').lower() == 'true'
-    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)

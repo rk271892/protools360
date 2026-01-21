@@ -152,15 +152,32 @@ The backend runs in debug mode by default, which provides:
 - Detailed error messages
 - Request logging
 
-For production deployment, set `debug=False` in the `app.run()` call.
+For production deployment, set `FLASK_DEBUG=False` environment variable.
 
 ## Deployment
 
 This backend can be deployed to various platforms:
 
-- **Railway**: Add a `Procfile` with: `web: python engine.py`
-- **Render**: Configure as a Python web service
-- **Heroku**: Add a `Procfile` with: `web: python engine.py`
+### Railway (Recommended)
+
+**Quick Deploy:**
+
+Railway deployment files are included (`Procfile`, `railway.json`, `runtime.txt`).
+
+1. Create a Railway account at https://railway.app
+2. Connect your GitHub repository
+3. Set root directory to `backend`
+4. Configure environment variables:
+   - `FLASK_DEBUG=False`
+   - `ALLOWED_ORIGINS=https://your-frontend.vercel.app`
+5. Deploy!
+
+**See [RAILWAY_DEPLOYMENT.md](RAILWAY_DEPLOYMENT.md) for detailed step-by-step instructions.**
+
+### Other Platforms
+
+- **Render**: Configure as a Python web service, set start command to `python engine.py`
+- **Heroku**: Use included `Procfile`
 - **VPS**: Run using `gunicorn` or similar WSGI server
 
 ### Environment Variables
