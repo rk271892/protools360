@@ -27,3 +27,12 @@ node_modules
 dist
 build
 .DS_Store
+
+# Backend
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/downloads/
+backend/temp/
+*.pyc
+__pycache__/

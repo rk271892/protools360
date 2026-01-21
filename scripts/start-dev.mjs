@@ -8,9 +8,23 @@ const __dirname = path.dirname(__filename);
 console.log('🚀 Starting ProTools360 Development Environment...\n');
 
 // Start Python backend for video downloader
-const pythonBackendPath = path.resolve(__dirname, '../../../project_video_download/swiftshare');
+const pythonBackendPath = path.resolve(__dirname, '../backend');
 console.log('📹 Starting Video Downloader Backend (Python Flask)...');
 console.log('   Path:', pythonBackendPath);
+
+// Check if backend directory exists
+if (!require('fs').existsSync(pythonBackendPath)) {
+  console.error('❌ Backend directory not found:', pythonBackendPath);
+  console.log('💡 Make sure the backend folder exists in the project root');
+  process.exit(1);
+}
+
+// Check if engine.py exists
+if (!require('fs').existsSync(path.join(pythonBackendPath, 'engine.py'))) {
+  console.error('❌ engine.py not found in backend directory');
+  console.log('💡 Make sure engine.py exists in the backend folder');
+  process.exit(1);
+}
 
 const pythonServer = spawn('python', ['engine.py'], {
   cwd: pythonBackendPath,
@@ -21,11 +35,11 @@ const pythonServer = spawn('python', ['engine.py'], {
 pythonServer.on('error', (error) => {
   console.error('❌ Failed to start Python backend:', error.message);
   console.log('💡 Make sure Python is installed and in your PATH');
-  console.log('💡 Install requirements: pip install flask flask-cors yt-dlp');
+  console.log('💡 Navigate to backend/ and run: pip install -r requirements.txt');
 });
 
 pythonServer.on('spawn', () => {
-  console.log('✅ Python backend started successfully\n');
+  console.log('✅ Python backend started successfully on http://localhost:5000\n');
 });
 
 // Wait a moment for Python server to start
