@@ -231,4 +231,7 @@ def health_check():
 if __name__ == '__main__':
     logger.info("Starting Video Downloader Backend on http://localhost:5000")
     logger.info(f"Temporary download directory: {TEMP_DIR}")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    
+    # Get debug mode from environment variable (default: True for development)
+    debug_mode = os.environ.get('FLASK_DEBUG', 'True').lower() == 'true'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
